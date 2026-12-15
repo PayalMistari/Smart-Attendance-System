@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Face Registration — SmartFace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M11 12v-1a5 5 0 0 1 10 0v1M10 12h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="app-body" data-page="register">
+
+<div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading SmartFace">
+  <div class="loader-brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+        <path d="M9 11v-1a3 3 0 0 1 6 0v1M9 14a3 3 0 0 0 6 0"/>
+      </svg>
+    </span>
+    <span class="loader-wordmark">SmartFace<small>Attendance System</small></span>
+  </div>
+  <div class="loader-line" aria-hidden="true"><span></span></div>
+  <span class="loader-caption">Preparing your workspace</span>
+</div>
+
+<div class="app">
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+          <path d="M9 11v-1a3 3 0 0 1 6 0v1M9 14a3 3 0 0 0 6 0"/>
+        </svg>
+      </span>
+      <span>SmartFace<small>Admin Panel</small></span>
+    </a>
+
+    <div class="side-label">Main</div>
+    <nav class="side-nav">
+      <a href="admin-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="admin-dashboard.html#students">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        Student Details
+      </a>
+      <a href="register-student.html" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        Add New Student
+      </a>
+      <a href="index.html#attendance" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        Attendance Kiosk
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="side-user">
+        <div class="avatar" id="adminAvatar">A</div>
+        <div style="min-width:0">
+          <b id="adminName">Admin</b>
+          <span id="adminEmail" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">admin@smartface.com</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-block btn-sm" id="logoutBtn" style="margin-top:10px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================= MAIN ============================= -->
+  <div class="app-main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div>
+        <h1>Student Face Registration</h1>
+        <p>Enter the student's details and register their face using the webcam.</p>
+      </div>
+      <div class="topbar-actions">
+        <a href="admin-dashboard.html" class="btn btn-ghost btn-sm">Back to Dashboard</a>
+      </div>
+    </header>
+
+    <div class="page">
+
+      <div class="note note-info" style="margin-bottom:22px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span><b>Admin only.</b> Students cannot register themselves. Get the student's consent before registering their face. Face data is stored securely on the server as a 128-value descriptor and a small thumbnail.</span>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="face-layout">
+
+          <!-- ------------------------ details ------------------------ -->
+          <div class="camera-card">
+            <div class="panel-head" style="padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:20px">
+              <h3>1 · Student Details</h3>
+              <span class="sub">All fields are required</span>
+            </div>
+
+            <div id="registerAlert" class="alert alert-error hidden"></div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="studentName">Student Name <span style="color:var(--danger)">*</span></label>
+                <input class="input" id="studentName" type="text" placeholder="Aarav Sharma" />
+              </div>
+              <div class="field">
+                <label for="studentRoll">Roll Number <span style="color:var(--danger)">*</span></label>
+                <input class="input" id="studentRoll" type="text" placeholder="CS2026001" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="studentEmail">Email <span style="color:var(--danger)">*</span></label>
+              <input class="input" id="studentEmail" type="email" placeholder="aarav@college.edu" />
+              <p class="hint">The student will use this email and roll number to log in.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="studentClass">Class <span style="color:var(--danger)">*</span></label>
+                <input class="input" id="studentClass" type="text" list="classOptions" placeholder="B.Tech CSE - 3rd Year" />
+                <datalist id="classOptions">
+                  <option value="B.Tech CSE - 1st Year"></option>
+                  <option value="B.Tech CSE - 2nd Year"></option>
+                  <option value="B.Tech CSE - 3rd Year"></option>
+                  <option value="B.Tech CSE - 4th Year"></option>
+                  <option value="BCA - 1st Year"></option>
+                  <option value="BCA - 2nd Year"></option>
+                  <option value="BCA - 3rd Year"></option>
+                  <option value="MCA - 1st Year"></option>
+                  <option value="MCA - 2nd Year"></option>
+                  <option value="B.Sc - 1st Year"></option>
+                  <option value="B.Sc - 2nd Year"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="studentDepartment">Department <span style="color:var(--danger)">*</span></label>
+                <select class="input" id="studentDepartment">
+                  <option value="">Select department…</option>
+                  <option>Computer Science</option>
+                  <option>Information Technology</option>
+                  <option>Electronics &amp; Communication</option>
+                  <option>Electrical Engineering</option>
+                  <option>Mechanical Engineering</option>
+                  <option>Civil Engineering</option>
+                  <option>Management Studies</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="studentPhone">Phone <span style="color:var(--muted)">(optional)</span></label>
+              <input class="input" id="studentPhone" type="tel" placeholder="+91 98765 43210" />
+            </div>
+
+            <div class="note note-warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <span>Do not register the same face for multiple students. Each student must have a unique face.</span>
+            </div>
+          </div>
+
+          <!-- ------------------------- camera ------------------------ -->
+          <div class="camera-card">
+            <div class="panel-head" style="padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:20px">
+              <h3>2 · Face Registration</h3>
+              <span class="sub" id="modelStatus">Face models are not loaded</span>
+            </div>
+
+            <div class="camera-frame">
+              <video id="cameraVideo" autoplay muted playsinline></video>
+              <canvas class="overlay" id="cameraOverlay"></canvas>
+              <div class="camera-oval" id="cameraOval"></div>
+              <div class="camera-placeholder" id="cameraPlaceholder">
+                <div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                  <div style="margin-top:12px">Camera is off. Select “Start Camera” to begin.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="camera-status" id="cameraStatus">
+              <span class="dot"></span>
+              <span id="cameraStatusText">Start the camera and position the student's face inside the oval.</span>
+            </div>
+
+            <div class="shots" id="shots">
+              <div class="shot" data-index="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="shot" data-index="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="shot" data-index="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+            </div>
+
+            <div class="camera-actions">
+              <button type="button" class="btn btn-outline" id="startCameraBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                Start Camera
+              </button>
+              <button type="button" class="btn btn-primary" id="captureBtn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Capture Face
+              </button>
+              <button type="button" class="btn btn-ghost" id="stopCameraBtn" disabled>Stop</button>
+              <button type="button" class="btn btn-ghost" id="retakeBtn" disabled>Retake</button>
+            </div>
+
+            <div id="faceResult" class="note note-info hidden" style="margin-top:16px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+              <span id="faceResultText">Face captured successfully.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ------------------------- submit ------------------------- -->
+        <div class="panel" style="margin-top:24px">
+          <div class="panel-body" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="flex:1;min-width:240px">
+              <b style="font-size:15.5px">3 · Register Student</b>
+              <p style="color:var(--muted);font-size:14px;margin-top:4px" id="submitHint">Enter the details and capture a face, then select Register.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="resetFormBtn">Reset</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="registerBtn" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Register Student
+            </button>
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast-stack"></div>
+<script src="js/main.js"></script>
+<script src="js/vendor/face-api.min.js"></script>
+<script src="js/face.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

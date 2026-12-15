@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.pyo
+
+# Keep local student/admin records and MongoDB state out of version control.
+/data/*.json
+/data/mongo-source.txt
+/data/mongodb/
+/data/mongod.log
+
+# MongoDB is downloaded and verified on first run.
+/runtime/mongodb-*/
