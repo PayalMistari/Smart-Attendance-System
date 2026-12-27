@@ -1,6 +1,14 @@
 SmartFace | Python, Flask and MongoDB
 ====================================
 
+Live Demo (no installation required)
+------------------------------------
+https://smartface-attendance-system.leisurelymotor16.chatgpt.site
+
+The online demo is an interactive browser-based preview using fictional sample
+records. It does not run the Python/Flask backend or connect to MongoDB.
+To test the actual Python and MongoDB application, follow the local setup below.
+
 Start on Windows x64
 --------------------
 1. Right-click the ZIP, choose Extract All and open the extracted SmartFace folder.
@@ -9,7 +17,7 @@ Start on Windows x64
    .\RUN.bat
 
 3. Keep the terminal open. If the browser does not open, copy the address on
-   the "Open" line into Chrome or Edge. The usual address is https://smartface-attendance-system.leisurelymotor16.chatgpt.site?utm_source=chatgpt.com
+   the "Open" line into Chrome or Edge. The usual address is http://127.0.0.1:3000/
    and the app chooses another free port if needed. Press Ctrl+C to stop.
 
 Windows x64 Python and the required Python packages are in runtime/python.
@@ -88,11 +96,14 @@ Troubleshooting
 * If the saved MongoDB service is offline, restart that service before opening
   SmartFace again. The launcher does not silently switch databases.
 
-Keep this project private
--------------------------
-The original data folder includes student details and face data. Use it only
-for local demonstrations with consent. Demo credentials are visible in the
-login page. Do not publish this ZIP or expose the demo to the internet.
+Privacy and safe use
+--------------------
+Keep all real student details, face descriptors and database records private.
+Do not commit local data, environment files, credentials or database backups.
+Use consent-based registration and the local demo credentials only for testing.
+Do not expose the local Flask or MongoDB services to the public internet without
+production-grade authentication and security. The public browser demo above
+uses fictional sample records and is separate from the local database.
 
 The portable runtime is CPython 3.14.11 for Windows x64 from python.org.
 Its license is in runtime/python/LICENSE.txt. Package notices are included
