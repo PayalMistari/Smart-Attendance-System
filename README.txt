@@ -9,7 +9,7 @@ Start on Windows x64
    .\RUN.bat
 
 3. Keep the terminal open. If the browser does not open, copy the address on
-   the "Open" line into Chrome or Edge. The usual address is http://127.0.0.1:3000/
+   the "Open" line into Chrome or Edge. The usual address is https://smartface-attendance-system.leisurelymotor16.chatgpt.site?utm_source=chatgpt.com
    and the app chooses another free port if needed. Press Ctrl+C to stop.
 
 Windows x64 Python and the required Python packages are in runtime/python.
